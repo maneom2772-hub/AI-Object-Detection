@@ -197,5 +197,15 @@ GitHub: [maneom2772-hub](https://github.com/maneom2772-hub)
 Project Repository: [AI-Object-Detection](https://github.com/maneom2772-hub/AI-Object-Detection)
 
 ---
+## 📸 Application Screenshots
+
+### 1. Application Interface
+![Application Interface](./screenshots/Interface.png)
+
+### 2.AI Object Detection Results
+![Detection Results](./screenshots/AI%20Object%20Detection%20Results.png)
+
+### 3.Live Camera Detection
+![Live Camera Detection](./screenshots/Live%20Camera%20Detection.png)
 
 ⭐ If you find this project interesting, consider giving the repository a star!
