@@ -1,256 +1,219 @@
-&#x20;# 🚀 AI-Powered Object Detection System
+  🚀 AI-Powered Object Detection System
 
+An AI-powered object detection application built using **Python, Flask, YOLOv8-World, OpenCV, and JavaScript**. This application identifies and detects multiple objects in uploaded images and live camera streams using deep learning and computer vision.
 
+The system displays detected objects with bounding boxes, class labels, and confidence scores through an interactive web interface.
 
-An intelligent real-time and image-based object detection application built using \*\*Python, Flask, YOLOv8-World, and Computer Vision\*\*.
+  📌 About The Project
 
+AI-Powered Object Detection System is a web-based computer vision application designed to make object detection simple and accessible.
 
+The application uses the YOLOv8-World deep learning model to identify objects from images and live camera input. It also supports customizable object classes through text prompts, allowing users to specify which objects the model should detect.
 
-The application detects and identifies objects in uploaded images and live camera streams, displaying bounding boxes, object labels, and confidence scores.
+The project demonstrates the practical integration of artificial intelligence, deep learning, computer vision, backend development, and frontend technologies.
 
+ ✨ Features
 
+- AI-Powered Object Detection:** Detects multiple objects using the YOLOv8-World model.
+- Real-Time Camera Detection:** Performs object detection through a live camera stream.
+- Image Upload & Analysis:** Upload images and automatically identify objects.
+- Open-Vocabulary Detection:** Supports customizable object categories using text prompts.
+- Bounding Box Visualization:** Highlights detected objects with bounding boxes and labels.
+- Confidence Scores:** Displays confidence percentages for detected objects.
+- Voice Feedback:** Announces detected object names using browser text-to-speech.
+- Interactive Interface:** Modern and user-friendly web interface.
+- Dark Mode:** Supports a dark-themed user interface.
+- Drag & Drop Upload:** Easily upload images by dragging and dropping files.
+- Detection Management:** View and clear detection results.
 
-\## ✨ Key Features
+🛠️ Technologies Used
 
+| Technology     | Purpose |
+ 
+| Python        | Backend programming |
+| Flask         | Web application framework |
+| YOLOv8-World  | Deep learning object detection |
+| PyTorch       | Deep learning model execution |
+| OpenCV        | Image and video processing |
+| HTML5         | Frontend structure |
+| CSS3          | Styling and responsive UI |
+| JavaScript    | Frontend interactions |
+| Git & GitHub  | Version control and project hosting |
 
+ 📁 Project Structure
 
-\- \*\*AI-Based Object Detection:\*\* Detects multiple objects using YOLOv8-World.
-
-\- \*\*Real-Time Detection:\*\* Live camera-based object detection.
-
-\- \*\*Image Upload \& Analysis:\*\* Upload images and identify objects automatically.
-
-\- \*\*Open-Vocabulary Detection:\*\* Supports customizable object classes using text prompts.
-
-\- \*\*Confidence Scores:\*\* Displays prediction confidence for detected objects.
-
-\- \*\*Voice Feedback:\*\* Announces detected object names using text-to-speech.
-
-\- \*\*Interactive UI:\*\* Modern interface with dark mode and drag-and-drop upload.
-
-\- \*\*Detection Management:\*\* View and clear detection results.
-
-
-
-\## 🛠️ Tech Stack
-
-
-
-| Technology | Purpose |
-
-|---|---|
-
-| Python | Backend programming |
-
-| Flask | Web application framework |
-
-| YOLOv8-World | AI object detection |
-
-| PyTorch | Deep learning framework |
-
-| OpenCV | Image and video processing |
-
-| HTML5 | Frontend structure |
-
-| CSS3 | UI styling |
-
-| JavaScript | Frontend interactions |
-
-
-
-\## 📂 Project Structure
-
-
-
-```text
-
+ 
 AI-Object-Detection/
-
 │
-
 ├── app.py
-
-├── requirements.txt
-
+├── requirement.txt
 ├── README.md
-
 ├── .gitignore
-
 │
-
+├── templates/
+│   └── index.html
+│
 ├── static/
-
 │   ├── css/
-
 │   │   └── style.css
-
-│   └── js/
-
-│       └── script.js
-
+│   │
+│   ├── js/
+│   │   └── script.js
+│   │
+│   └── detections/
 │
-
-└── templates/
-
-&#x20;   └── index.html
-
+└── screenshots/
+    ├── home.png
+    ├── detection.png
+    └── camera.png
 ```
 
+  🚀 Getting Started
 
+Follow these instructions to set up and run the project on your local computer.
 
-\## ⚙️ Installation \& Setup
+  🧠Prerequisites
 
+- Python 3.10 or later
+- pip (Python package manager)
+- Git
+- Webcam (for live camera detection)
 
+ Installation
 
-\### 1. Clone the repository
-
-
+1. Clone the repository
 
 ```bash
-
 git clone https://github.com/maneom2772-hub/AI-Object-Detection.git
-
 ```
 
-
-
-\### 2. Navigate to the project directory
-
-
+2. Navigate to the project directory**
 
 ```bash
-
 cd AI-Object-Detection
-
 ```
 
-
-
-\### 3. Create a virtual environment
-
-
+3. Create a virtual environment**
 
 ```bash
-
 python -m venv venv
-
 ```
 
+4. Activate the virtual environment**
 
-
-\### 4. Activate the environment
-
-
-
-Windows:
-
-
+For Windows:
 
 ```bash
-
-venv\\Scripts\\activate
-
+venv\Scripts\activate
 ```
 
-
-
-\### 5. Install dependencies
-
-
+5. Install the required dependencies**
 
 ```bash
-
-pip install -r requirements.txt
-
+pip install -r requirement.txt
 ```
 
-
-
-\### 6. Run the application
-
-
+6. Run the application**
 
 ```bash
-
 python app.py
-
 ```
 
-
-
-\### 7. Open in browser
-
-
+7. Open the application in your browser**
 
 ```text
-
-http://127.0.0.1:5000
-
+http://127.0.0.1:5000/
 ```
 
+The YOLOv8-World model weights may be downloaded automatically by Ultralytics when the application first loads the model, if they are not already available locally.
 
+ 💻 Usage
 
-\## 🧠 How It Works
+1. Open the application in your web browser.
+2. Upload an image using the upload section or drag-and-drop functionality.
+3. Click the detection button to analyze the image.
+4. View the detected objects, bounding boxes, and confidence scores.
+5. Use the live camera option to perform real-time object detection.
+6. Listen to voice feedback for detected object names.
+7. Clear the results when finished.
 
+ 🧠 How It Works
 
+1. The user uploads an image or starts the live camera.
+2. Flask receives and processes the image or video frames.
+3. The YOLOv8-World model performs object detection using the configured object classes.
+4. OpenCV processes the image and visualizes the detection results.
+5. The application returns the annotated image and detection information.
+6. JavaScript displays the results through the web interface.
+7. Browser text-to-speech provides optional voice feedback.
 
-1\. User uploads an image or starts the live camera.
+ 📸 Application Screenshots
 
-2\. Flask processes the incoming image or video frames.
+ 1. Home Page
 
-3\. YOLOv8-World performs object detection.
+The main interface for uploading images and accessing object detection features.
 
-4\. OpenCV processes and annotates the detection results.
+![Home Page](screenshots/home.png)
 
-5\. The application displays object labels, bounding boxes, and confidence scores.
+ 2. Object Detection Results
 
-6\. Voice feedback announces detected objects when available.
+Displays detected objects with bounding boxes, labels, and confidence scores.
 
+![Detection Results](screenshots/detection.png)
 
+ 3. Live Camera Detection
 
-\## 🎯 Project Objective
+Demonstrates real-time object detection using the camera.
 
+![Live Camera Detection](screenshots/camera.png)
 
+ 🎯 Project Objectives
 
-The objective of this project is to develop an AI-powered computer vision application that makes object detection accessible through a simple web interface.
+- Build a practical AI-based object detection application.
+- Apply deep learning and computer vision concepts.
+- Integrate YOLOv8-World with a Flask web application.
+- Support image-based and live camera-based detection.
+- Develop an interactive and accessible user interface.
 
+ 🔮 Future Improvements
 
+- Improve detection performance through task-specific fine-tuning.
+- Implement object tracking across video frames.
+- Add detection history and analytics.
+- Support video file uploads.
+- Optimize inference speed for real-time applications.
+- Deploy the application on a cloud platform.
 
-It demonstrates practical implementation of deep learning, computer vision, backend development, and frontend integration.
+ ⚠️ Limitations
 
+- Detection accuracy depends on image quality, object visibility, model confidence, and selected object classes.
+- Small, blurred, or partially hidden objects may not be detected correctly.
+- The system does not guarantee 100% detection accuracy.
+- Live camera functionality requires camera access and a compatible environment.
 
+ 🤝 Contributing
 
-\## 🔮 Future Improvements
+Contributions are welcome!
 
+1. Fork this repository.
+2. Create a new feature branch.
+3. Make your changes.
+4. Commit your changes.
+5. Push your branch to GitHub.
+6. Submit a Pull Request.
 
+  📄 License
 
-\- Improve detection accuracy through dataset-specific fine-tuning.
+A license has not yet been specified for this project. Please contact the author before redistributing or reusing the source code.
 
-\- Add object tracking across video frames.
+  👨‍💻 Developer
 
-\- Add detection history and analytics.
+Om Mane
 
-\- Deploy the application to a cloud platform.
+GitHub: [maneom2772-hub](https://github.com/maneom2772-hub)
 
-\- Optimize inference speed for real-time applications.
+Project Repository: [AI-Object-Detection](https://github.com/maneom2772-hub/AI-Object-Detection)
 
+---
 
-
-\## 👨‍💻 Developer
-
-
-
-\*\*Om Mane\*\*
-
-
-
-GitHub: https://github.com/maneom2772-hub
-
-
-
-\---
-
-
-
-⭐ If you find this project interesting, consider giving it a star!
-
+⭐ If you find this project interesting, consider giving the repository a star!
