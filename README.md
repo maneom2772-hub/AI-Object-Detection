@@ -147,25 +147,7 @@ The YOLOv8-World model weights may be downloaded automatically by Ultralytics wh
 6. JavaScript displays the results through the web interface.
 7. Browser text-to-speech provides optional voice feedback.
 
- 📸 Application Screenshots
-
- 1. Home Page
-
-The main interface for uploading images and accessing object detection features.
-
-![Home Page](screenshots/home.png)
-
- 2. Object Detection Results
-
-Displays detected objects with bounding boxes, labels, and confidence scores.
-
-![Detection Results](screenshots/detection.png)
-
- 3. Live Camera Detection
-
-Demonstrates real-time object detection using the camera.
-
-![Live Camera Detection](screenshots/camera.png)
+ 
 
  🎯 Project Objectives
 
