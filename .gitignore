@@ -9,3 +9,4 @@ runs/
 uploads/
 outputs/
 .DS_Store
+static/detections/
