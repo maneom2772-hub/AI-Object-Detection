@@ -1,0 +1,550 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Object Detection System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: #0b1120;
+            color: #f8fafc;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            width: 95%;
+            max-width: 1700px;
+            margin: auto;
+            padding: 25px 30px 50px;
+        }
+
+        /* HEADER */
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 25px;
+            margin-bottom: 35px;
+            border-bottom: 1px solid rgba(148,163,184,0.2);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: clamp(25px, 3vw, 38px);
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(90deg, #818cf8, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header h1 i {
+            margin-right: 10px;
+        }
+
+        .theme-toggle {
+            padding: 13px 22px;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            background: #1e293b;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .theme-toggle:hover {
+            background: #334155;
+            transform: translateY(-2px);
+        }
+
+        /* MAIN TWO-COLUMN LAYOUT */
+
+        .main-content {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 32px;
+            align-items: start;
+        }
+
+        .upload-section,
+        .live-section {
+            min-width: 0;
+            padding: 28px;
+            border: 1px solid rgba(148,163,184,0.15);
+            border-radius: 22px;
+            background: linear-gradient(145deg, #17243a, #111c30);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.22);
+            transition: 0.3s;
+        }
+
+        .upload-section:hover,
+        .live-section:hover {
+            border-color: rgba(99,102,241,0.5);
+            box-shadow: 0 18px 45px rgba(79,70,229,0.12);
+        }
+
+        /* SECTION HEADINGS */
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .section-header h2 {
+            font-size: 27px;
+            font-weight: 750;
+            margin: 0 0 12px;
+            color: #f8fafc;
+        }
+
+        .section-header h2 i {
+            color: #818cf8;
+            margin-right: 9px;
+        }
+
+        .section-header p {
+            color: #94a3b8;
+            font-size: 15px;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* UPLOAD AREA */
+
+        .upload-area {
+            width: 100%;
+        }
+
+        .drop-zone {
+            min-height: 310px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 35px 20px;
+            border: 2px dashed #475569;
+            border-radius: 18px;
+            background: linear-gradient(145deg, #1e293b, #18263c);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .drop-zone:hover {
+            border-color: #818cf8;
+            background: #24334e;
+            transform: translateY(-3px);
+        }
+
+        .drop-zone-content {
+            width: 100%;
+        }
+
+        .drop-icon {
+            font-size: 65px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #818cf8, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .drop-zone h3 {
+            color: #f8fafc;
+            font-size: 21px;
+            margin: 8px 0 12px;
+        }
+
+        .drop-zone p {
+            color: #94a3b8;
+            font-size: 15px;
+        }
+
+        .highlight {
+            color: #818cf8;
+            font-weight: 700;
+        }
+
+        /* DETECT BUTTON */
+
+        .detect-btn {
+            width: 100%;
+            padding: 19px;
+            margin-top: 22px;
+            border: none;
+            border-radius: 13px;
+            color: white;
+            background: linear-gradient(100deg, #6366f1, #06b6d4);
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 22px rgba(6,182,212,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .detect-btn i {
+            margin-right: 9px;
+        }
+
+        .detect-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(99,102,241,0.35);
+        }
+
+        /* DETECTION RESULTS */
+
+        .results-section {
+            margin-top: 28px;
+            padding: 20px;
+            border: 1px solid #334155;
+            border-radius: 17px;
+            background: #1e293b;
+        }
+
+        .results-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .left-section {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .results-header h3 {
+            margin: 0;
+            font-size: 19px;
+            color: #f8fafc;
+        }
+
+        .results-header h3 i {
+            color: #22d3ee;
+            margin-right: 7px;
+        }
+
+        .object-count {
+            padding: 8px 13px;
+            border-radius: 30px;
+            background: linear-gradient(100deg, #6366f1, #06b6d4);
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .close-btn {
+            width: 38px;
+            height: 38px;
+            border: none;
+            border-radius: 50%;
+            background: #ef4444;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .close-btn:hover {
+            background: #dc2626;
+            transform: rotate(90deg);
+        }
+
+        .image-result {
+            width: 100%;
+            overflow: hidden;
+            border-radius: 13px;
+            background: #0f172a;
+        }
+
+        .image-result img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 650px;
+            object-fit: contain;
+        }
+
+        /* LIVE CAMERA */
+
+        .video-container {
+            width: 100%;
+            min-height: 310px;
+            padding: 10px;
+            border-radius: 18px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            overflow: hidden;
+        }
+
+        .video-container img {
+            display: block;
+            width: 100%;
+            height: auto;
+            min-height: 310px;
+            max-height: 650px;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 1050px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .app-container {
+                max-width: 850px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .app-container {
+                width: 100%;
+                padding: 12px;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 15px 8px;
+            }
+
+            .header h1 {
+                font-size: 25px;
+            }
+
+            .upload-section,
+            .live-section {
+                padding: 17px;
+                border-radius: 16px;
+            }
+
+            .section-header h2 {
+                font-size: 22px;
+            }
+
+            .drop-zone {
+                min-height: 230px;
+            }
+
+            .drop-icon {
+                font-size: 48px;
+            }
+
+            .video-container img {
+                min-height: 200px;
+            }
+
+            .left-section {
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- HEADER -->
+        <header class="header">
+
+            <h1>
+                <i class="fas fa-brain"></i>
+                AI Object Detection System
+            </h1>
+
+            <button class="theme-toggle" onclick="toggleDark()">
+                <i class="fas fa-moon"></i>
+                <span>Dark Mode</span>
+            </button>
+
+        </header>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- IMAGE DETECTION SECTION -->
+            <section class="upload-section">
+
+                <div class="section-header">
+
+                    <h2>
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        Image Detection
+                    </h2>
+
+                    <p>
+                        Upload or drag an image to detect objects
+                    </p>
+
+                </div>
+
+
+                <!-- UPLOAD BOX -->
+                <div class="upload-area">
+
+                    <div id="dropArea" class="drop-zone">
+
+                        <div class="drop-zone-content">
+
+                            <i class="fas fa-cloud-upload-alt drop-icon"></i>
+
+                            <h3>Drop your image here</h3>
+
+                            <p>
+                                or <span class="highlight">browse files</span>
+                            </p>
+
+                            <input
+                                type="file"
+                                id="fileInput"
+                                accept="image/*"
+                                hidden
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DETECT BUTTON -->
+                    <button class="detect-btn" onclick="uploadImage()">
+
+                        <i class="fas fa-search"></i>
+
+                        Detect Objects
+
+                    </button>
+
+                </div>
+
+
+                <!-- DETECTION RESULTS -->
+                <div
+                    class="results-section"
+                    id="resultsSection"
+                    style="display: none;"
+                >
+
+                    <div class="results-header">
+
+                        <div class="left-section">
+
+                            <h3>
+                                <i class="fas fa-chart-bar"></i>
+                                Detection Results
+                            </h3>
+
+                            <div class="object-count" id="count"></div>
+
+                        </div>
+
+
+                        <button
+                            class="close-btn"
+                            onclick="closeResults()"
+                            title="Close Results"
+                        >
+
+                            <i class="fas fa-times"></i>
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="image-result">
+
+                        <img
+                            id="outputImage"
+                            alt="Detection result"
+                        >
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            
+<section class="live-section">
+    <div class="section-header">
+        <h2><i class="fas fa-video"></i> Live Detection</h2>
+        <p>Click the camera button to start detection</p>
+    </div>
+
+    <div class="video-container">
+
+        <div id="cameraPlaceholder" class="camera-placeholder">
+            <i class="fas fa-video-slash"></i>
+            <h3>Camera is Off</h3>
+            <p>Click the camera button to start live detection</p>
+        </div>
+
+        <img
+            id="videoStream"
+            alt="Live camera detection"
+            style="display: none;"
+        >
+
+        <button
+            type="button"
+            id="cameraToggle"
+            class="camera-toggle"
+            onclick="toggleCamera()"
+        >
+            <i class="fas fa-camera"></i>
+            <span>Start Camera</span>
+        </button>
+
+        <p id="cameraStatus" class="camera-status">
+            Camera is currently off
+        </p>
+
+    </div>
+</section>
+
+
+ 
+
+
+    <!-- EXISTING JAVASCRIPT -->
+    <script src="/static/js/script.js"></script>
+
+</body>
+</html>
+ 
